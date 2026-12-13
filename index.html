@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>绝密档案：模因污染源录像带逐字稿</title>
+    <style>
+        :root {
+            --exposed-bg: #1a0000; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            color: #999;
+            font-family: "Courier New", Courier, monospace, "Microsoft YaHei";
+            overflow-x: hidden;
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 1.5s ease, filter 2s ease;
+        }
+
+        /* 暴露状态 */
+        body.exposed {
+            background-color: var(--exposed-bg);
+        }
+
+        /* 第4次：死亡模式 */
+        body.mode-die {
+            filter: grayscale(100%) contrast(1.5);
+            --exposed-bg: #111; 
+        }
+        body.mode-die #spotlight {
+            background: radial-gradient(circle 150px at var(--x, 50vw) var(--y, 50vh), rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 30%, #000 100%);
+        }
+
+        /* 第13次：撒旦模式 */
+        body.mode-satan {
+            background-color: #1a0000;
+            --exposed-bg: #330000; 
+        }
+        body.mode-satan #spotlight {
+            background: radial-gradient(circle 200px at var(--x, 50vw) var(--y, 50vh), rgba(255,0,0,0.1) 0%, rgba(100,0,0,0.7) 40%, #000 100%);
+        }
+        body.mode-satan h1, body.mode-satan .character {
+            color: #ff0000;
+            text-shadow: 0 0 15px red;
+        }
+
+        /* 手电筒照明 */
+        #spotlight {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; 
+            z-index: 9996; 
+            background: radial-gradient(circle 250px at var(--x, 50vw) var(--y, 50vh), rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.98) 85%, #000 100%);
+            transition: opacity 0.5s, background 2s;
+        }
+
+        /* CRT 扫描线与噪点遮罩 */
+        #crt-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; 
+            z-index: 9995; 
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.95);
+            animation: crt-flicker 0.15s infinite;
+            transition: box-shadow 1s ease;
+        }
+        #crt-overlay.exposed {
+            box-shadow: inset 0 0 0 rgba(0, 0, 0, 0); 
+            animation: none; 
+        }
+
+        @keyframes crt-flicker {
+            0% { opacity: 0.95; }
+            50% { opacity: 1; }
+            100% { opacity: 0.95; }
+        }
+
+        #document-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-meta {
+            border: 1px dashed #444;
+            padding: 20px;
+            margin-bottom: 40px;
+            background-color: rgba(17, 17, 17, 0.85);
+            font-size: 14px;
+            color: #888;
+            line-height: 2;
+            backdrop-filter: blur(2px);
+        }
+
+        .header-meta span { color: #ccc; }
+
+        h1 {
+            text-align: center;
+            color: #b02a2a;
+            letter-spacing: 4px;
+            font-family: "Microsoft YaHei", sans-serif;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(176, 42, 42, 0.4);
+            transition: color 2s, text-shadow 2s;
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-indent: 0;
+            text-align: justify;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .character { color: #d0d0d0; font-weight: bold; transition: color 2s; }
+        .action { color: #666; font-style: italic; }
+
+        /* ================= 底部陷阱区 ================= */
+        #bottom-trap {
+            margin-top: 250px; 
+            text-align: center;
+            color: #333;
+            font-size: 12px; 
+            padding-bottom: 150px; 
+            transition: all 0.3s ease;
+        }
+
+        #bottom-trap .trap-text {
+            color: #5a1010; 
+            font-weight: bold;
+            margin-top: 30px;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+            display: inline-block;
+            padding: 10px;
+        }
+
+        /* 第7次专属：输入框样式 */
+        #bottom-trap input {
+            background: transparent;
+            border: 1px solid #5a1010;
+            color: #b02a2a;
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 15px;
+            outline: none;
+            text-align: center;
+            font-family: "Microsoft YaHei", sans-serif;
+            transition: border-color 0.3s;
+        }
+        #bottom-trap input:focus { border-color: #ff0000; box-shadow: 0 0 10px rgba(255,0,0,0.5); }
+        #bottom-trap button {
+            background: transparent;
+            border: 1px solid #5a1010;
+            color: #b02a2a;
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-family: "Microsoft YaHei", sans-serif;
+            transition: all 0.3s;
+        }
+        #bottom-trap button:hover {
+            background: #5a1010;
+            color: #000;
+        }
+
+        @keyframes breathe {
+            0% { opacity: 0.6; text-shadow: 0 0 5px rgba(176, 42, 42, 0.5); }
+            100% { opacity: 1; text-shadow: 0 0 15px rgba(176, 42, 42, 1); }
+        }
+
+        .trap-active .trap-text {
+            color: #ff0000 !important;
+            animation: breathe 0.2s infinite alternate;
+            background-color: rgba(176, 42, 42, 0.1); 
+        }
+
+        /* ================= 过场遮罩层 ================= */
+        #black-shield {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #000;
+            z-index: 9997;
+            display: none;
+        }
+
+        /* ================= 全屏红字爆发层 ================= */
+        #glitch-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #000; 
+            z-index: 9998;
+            display: none;
+            overflow: hidden;
+            color: #b02a2a;
+            font-family: "Microsoft YaHei", sans-serif;
+            font-weight: 900;
+            word-break: break-all;
+            text-align: justify;
+            padding: 10px;
+            box-sizing: border-box;
+            font-size: 20px;
+            line-height: 1.5;
+            letter-spacing: 2px;
+            transform-origin: center center;
+            
+            transition: font-size 1.2s cubic-bezier(0.8, 0, 1, 1),
+                        line-height 1.2s cubic-bezier(0.8, 0, 1, 1),
+                        letter-spacing 1.2s cubic-bezier(0.8, 0, 1, 1),
+                        color 0.2s ease;
+        }
+
+        #glitch-screen.explode {
+            font-size: 400px; 
+            line-height: 0.05; 
+            letter-spacing: -25px; 
+        }
+
+        #glitch-screen.blackout {
+            color: #000; 
+        }
+
+        /* ================= 终局火星文 ================= */
+        #ending-message {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0; 
+            pointer-events: none; 
+            transition: opacity 5s ease-in-out; 
+            background-color: #000;
+            cursor: pointer;
+        }
+
+        #ending-message div {
+            color: #fff;
+            font-size: clamp(60px, 18vw, 220px);
+            font-weight: 900;
+            letter-spacing: 15px;
+            text-align: center;
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+            text-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.8), 
+                0 0 60px rgba(255, 255, 255, 0.4),
+                5px 5px 0px rgba(176, 42, 42, 0.5),
+                -5px -5px 0px rgba(0, 0, 0, 1);
+            animation: final-breathe 3s infinite alternate;
+        }
+
+        #ending-message .click-hint {
+            font-size: 14px;
+            color: #666;
+            letter-spacing: 2px;
+            margin-top: 30px;
+            font-family: "Courier New", monospace;
+            animation: breathe 2s infinite alternate;
+            text-shadow: none;
+        }
+
+        @keyframes final-breathe {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* ================= 初始启动屏幕 ================= */
+        #start-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #000;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #start-screen h2 {
+            color: #b02a2a;
+            letter-spacing: 5px;
+            animation: breathe 1.5s infinite alternate;
+            margin-bottom: 10px;
+        }
+        #start-screen p {
+            color: #555;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        #start-screen.alt-visit h2 { color: #fff; text-shadow: 0 0 10px #f00; }
+        #start-screen.mode-satan h2 { color: red; text-shadow: 0 0 20px red; animation: crt-flicker 0.1s infinite; }
+        #start-screen.mode-die h2 { color: #ccc; text-shadow: none; filter: grayscale(100%); }
+
+        /* ================= 切屏警告层 ================= */
+        #focus-warning {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 10001;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            color: #ff0000;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            font-family: "Microsoft YaHei", sans-serif;
+            letter-spacing: 5px;
+            line-height: 1.5;
+            pointer-events: none;
+        }
+
+        /* ================= 返回键劫持弹窗 ================= */
+        #escape-warning {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: rgba(0,0,0,0.95);
+            z-index: 10002;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            font-family: "Microsoft YaHei", sans-serif;
+            letter-spacing: 2px;
+            pointer-events: none;
+        }
+        #escape-warning h3 { color: #ff0000; font-size: 30px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- 启动屏幕 -->
+    <div id="start-screen" onclick="startExperience()">
+        <h2 id="start-title">[ 点击载入录像带 ]</h2>
+        <p id="start-subtitle">请确保音量已开启，并移动手指/鼠标寻找光源</p>
+    </div>
+
+    <div id="spotlight"></div>
+    <div id="crt-overlay"></div>
+    <div id="focus-warning">你刚才去哪了？<br>老郑一直在看着你。</div>
+    <div id="escape-warning">
+        <h3>警告：无法退出</h3>
+        <p>录像带正在读取你的历史记录。<br>不要再尝试按返回键了。</p>
+    </div>
+
+    <div id="document-container">
+        <h1>[ 影像记录：模因污染源 - 副本 ]</h1>
+        
+        <div class="header-meta">
+            <span>时间：</span><span id="meta-time">202X年11月3日，下午2:17</span><br>
+            <span>地点：</span>市郊废弃广播站，三楼控制室<br>
+            <span>采访人：</span>林记者（男性，30岁，穿深灰夹克）<br>
+            <span>受访者：</span>“老郑”（男性，约50岁，自称前信号工程师，目前无业）<br>
+            <span>拍摄设备：</span>手持DV，画面间歇性出现雪花噪点，音频偶有电流杂音。<br>
+            <span id="battery-status" style="color: #b02a2a;">[正在读取设备电量...]</span><br>
+            <span>备注：</span>本录像带在警方封锁现场后被发现，拍摄者下落不明。观看时请保持理智。
+        </div>
+
+        <!-- 动态填充的正文 -->
+        <div id="story-content"></div>
+
+        <!-- 底部陷阱提示区 -->
+        <div id="bottom-trap">
+            <p>--- 档案读取完毕 ---</p>
+            <div id="trap-content">
+                <p class="trap-text">检测到重度模因污染残留。<br>请将光源照射此处，启动净化。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="black-shield"></div>
+    <div id="glitch-screen"></div>
+    
+    <!-- 终局火星文 -->
+    <div id="ending-message" onclick="triggerTimeLoop()">
+        <div>祂茬沵裑後</div>
+        <div class="click-hint">[ 点击屏幕重新读取 ]</div>
+    </div>
+
+    <script>
+        // ================= 状态与全局变量 =================
+        let isDeathTriggered = false;
+        let countdownStarted = false;
+        let visitCount = 0; 
+        let audioCtx = null;
+        let noiseNode = null;
+        
+        let outOfFocusCount = 0;
+        let batteryLevel = "未知";
+        let playerName = ""; // 记录玩家在第7次输入的名字
+
+        let timers = [];
+        function clearAllTimers() {
+            timers.forEach(t => clearTimeout(t));
+            timers = [];
+        }
+        function addTimer(callback, delay) {
+            let id = setTimeout(callback, delay);
+            timers.push(id);
+            return id;
+        }
+
+        // 自定义乱码字符池（如果是第7次，会混入玩家的名字）
+        const alienChars = {
+            '的': 'の', '我': '莪', '是': '係', '你': '沵', '人': '亽', '有': '洧', 
+            '在': '茬', '看': '瞰', '发': '發', '现': '現', '认': '認', '知': '倁', 
+            '为': 'ゐ', '文': '攵', '说': '説', '视': '視', '觉': '覺', '病': '疒', 
+            '毒': '蝳', '后': '後', '头': '頭', '门': '閄', '声': '聲', '听': '聽', 
+            '见': '見', '转': '轉', '安': '侒', '全': '洤', '没': '沒', '关': '関',
+            '掉': '弔', '他': '怹', '会': '浍', '开': '鐦', '想': '想', '信': '信'
+        };
+        let garbageChars = ['锟', '斤', '拷', '烫', '屯', ' ', '□', '※', '×', '█', '▓', '血', '肉', '眼', '骨', '死', '诡', '异', '妄'];
+
+        // ================= 1. 电量读取 =================
+        if (navigator.getBattery) {
+            navigator.getBattery().then(function(battery) {
+                let level = Math.floor(battery.level * 100);
+                batteryLevel = level + "%";
+                document.getElementById('battery-status').innerHTML = `[设备残余电量：${batteryLevel}。注意：电量耗尽时，祂就会出来。]`;
+            });
+        } else {
+            batteryLevel = "无法读取";
+            document.getElementById('battery-status').innerHTML = `[无法读取电量。你是插着电源在看吗？真可悲。]`;
+        }
+
+        // ================= 2. 切屏监控 (Visibility API) =================
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                outOfFocusCount++;
+            } else {
+                if (outOfFocusCount > 0 && !isDeathTriggered) {
+                    // 切回来时弹警告
+                    const warn = document.getElementById('focus-warning');
+                    warn.style.display = 'flex';
+                    setTimeout(() => { warn.style.display = 'none'; }, 2000);
+                    
+                    // 如果是第4次（死亡），切屏直接加重污染或触发特殊剧情
+                    if (visitCount === 4) {
+                        document.body.style.filter = 'grayscale(100%) contrast(2) brightness(0.5)';
+                    }
+                }
+            }
+        });
+
+        // ================= 3. 返回键劫持 (History API) =================
+        history.pushState(null, null, document.URL);
+        window.addEventListener('popstate', function () {
+            if (isDeathTriggered && visitCount >= 13) {
+                // 撒旦模式允许退出（慈悲）
+                return;
+            }
+            // 强行推回记录，阻止用户后退
+            history.pushState(null, null, document.URL);
+            
+            // 弹窗警告
+            const escWarn = document.getElementById('escape-warning');
+            escWarn.style.display = 'flex';
+            setTimeout(() => { escWarn.style.display = 'none'; }, 2500);
+
+            // 振动反馈
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        });
+
+        // ================= 4. 动态剧情生成器 =================
+        function generateStory(count, timeStr) {
+            let html = "";
+            let title = `[ 第 ${count} 次读取记录 ]`;
+            let subtitle = `当前时间：<span style="color:#b02a2a">${timeStr}</span><br>你居然还敢回来。`;
+
+            if (count === 1) {
+                title = '[ 点击载入录像带 ]';
+                subtitle = '请确保音量已开启，并移动手指/鼠标寻找光源';
+                html = `
+                    <p><span class="action">[画面开始：镜头剧烈晃动，林记者正在调整焦距。背景是老郑坐在一张满是灰尘的调音台前，房间里弥漫着一股铁锈和霉变的味道。老郑显得有些焦躁，一直在咬指甲，指甲边缘已经渗出了血丝。]</span></p>
+                    <p><span class="character">林记者（画外音）：</span>测试，测试，有声音吗？好。我们在接到匿名线索后找到了这里。老郑声称自己“听见了不该听的东西”，并且能准确描述一种正在社交网络上悄悄传播的“信息病毒”。今天，我们要验证他的说法。老郑，你能先简单说明一下——你说的“模因污染”到底是个什么东西？</p>
+                    <p><span class="character">老郑（停下咬指甲的动作，眼神闪烁地看着镜头，眼白布满血丝）：</span>东西？它不是东西。它是一段节奏，或者一句话。你听了，看了，觉得没什么，甚至觉得有点可笑。但是……你脑子会自己重复它。一遍，两遍，停不下来。它不是病毒，它只是……强迫你注意到它。当你意识到它的那一刻，它就已经在你的视网膜上扎根了。它就在光里，在声音里。</p>
+                    <p><span class="character">林记者：</span>能举个例子吗？比如具体是什么句子？或者，你是怎么发现它的？</p>
+                    <p><span class="character">老郑（指了指身后的老旧调音台）：</span>我在这里工作了二十年。负责监听所有频段的杂音。上个月，我截获了一段异常频段。一开始是白噪音，然后是……一段极其规律的敲击声。像摩斯密码，但节奏完全错误。我把它录了下来，想第二天交给上面。结果……当天晚上，我就开始做梦。梦里有人在念数字，一直念，一直念，直到我的脑子里全都是那个声音。</p>
+                    <p><span class="character">老郑（突然抬头，死死盯着林记者）：</span>你确定要听？我录下来过。我放给你听。<span class="action">（他从口袋里掏出一个屏幕碎裂的旧手机，手指颤抖地点开一段录音）</span>就三秒钟。听完之后，如果你觉得不舒服，马上忘掉。</p>
+                    <p><span class="action">[录音播放：起初是一段白噪音，接着是一个模糊的男声，语速极快，像机械合成音，在念一串数字：“七四二，别回头，你背后有门。”紧跟着是一段极度刺耳的、类似指甲刮黑板和金属摩擦的混合声。录音结束后，房间里的灯光似乎暗了一点。]</span></p>
+                    <p><span class="character">林记者（揉了揉耳朵，眉头紧锁）：</span>这……听起来像恶作剧。某种网络音频拼接？现在网上很多这种解谜小游戏。故意制造这种惊悚感。</p>
+                    <p><span class="character">老郑（突然咧嘴笑了，笑容极其僵硬，就像面部肌肉在抽搐）：</span>你刚才数了没有？七、四、二。录音里那个声音，像不像你自己的声音？</p>
+                    <p><span class="character">林记者：</span>我没数。而且那也不是我的声音。但你现在说了，我确实记住了“别回头”三个字。<span class="action">（林记者下意识地抬起手，摸了一下自己的后颈，仿佛在确认什么）</span></p>
+                    <p><span class="character">老郑（猛地拍了一下桌子，指着林记者的手）：</span>抓到了！你摸脖子了！第一个症状就是后颈痒。觉得有东西在吹冷气，对吧？你看，你已经开始重复了——你刚才脑子里是不是默念了一下“七四二，别回头”？</p>
+                    <p><span class="character">林记者（尴尬地干笑了一声，把手放下）：</span>那是你诱导的。心理暗示而已。任何人在这种阴森的环境里，被你这么一说，都会有点反应。</p>
+                    <p><span class="character">老郑（压低声音，身体前倾，手肘撑着桌面）：</span>那你现在别默念。试试看。你现在脑子里，除了“七四二”，还有什么？</p>
+                    <p><span class="action">[画面静默了整整十秒。林记者脸上的笑容逐渐消失，他的喉结上下滚动了一下，嘴唇微微动了一下。DV画面开始出现横向的雪花条纹，画面边缘似乎有黑色的影子在蠕动。]</span></p>
+                    <p><span class="character">林记者（突然转向镜头，声音有些发哑，带点喘息）：</span>呃，导播，这段掐掉……不是，我觉得有点闷，先把窗户打开透透气——</p>
+                    <p><span class="character">老郑（一把抢过话头，直接凑到摄像机镜头前，挡住了林记者的视线）：</span>屏幕前的你。对，就是你。你别躲。你刚才是不是也跟着念了？你听到“七四二”的时候，舌头是不是顶了一下上颚？你听到“别回头”的时候，是不是感觉后脑勺有阵风？</p>
+                    <p><span class="action">[画面出现剧烈扭曲，老郑的脸在噪点中显得异常扁平，像一个面具。他的眼白完全变成了黑色。]</span></p>
+                    <p><span class="character">老郑（继续盯着镜头，手指几乎要戳到镜头玻璃上）：</span>你现在正在看这段视频。你以为你只是个旁观者吗？你已经暴露了。这个模因不需要你相信。它只需要你注意到。你注意到自己在呼吸了吗？——注意，你现在呼吸变重了。你刚才无意识地咽了一下口水。你开始数自己眨眼的次数了，对不对？</p>
+                    <p><span class="character">林记者（在画外音，声音发抖，带着明显的恐惧和崩溃）：</span>老郑你他妈别说了……停下！导播，切断信号！快切广告！把电源拔了！</p>
+                    <p><span class="character">老郑（对着镜头疯狂大喊，甚至喷出了唾沫）：</span>听着，观众。你现在已经被锁定了。症状很简单：接下来二十四小时，你会突然在安静的时候想起“七四二”这三个数字。你会觉得背后有人。你会想检查门锁。但这都没用。因为当你盯着这行字的时候，它已经在你的视神经上留下烙印了。你是不是觉得屏幕变暗了？你是不是觉得周围的声音变远了？因为你的注意力已经被抓取。现在，感受你的后颈，有一只手正搭在上面，对不对？</p>
+                    <p><span class="action">[画面剧烈抖动，DV被摔在地上，镜头朝天，只能看到天花板上的水渍。背景音里传来林记者在远处绝望的喊叫：“关掉！关掉！”和老郑尖锐的、犹如金属摩擦般的笑声。]</span></p>
+                    <p><span class="character">老郑（画外音，声音逐渐失真，像是被处理过）：</span>别关。你关不掉的。你已经看完了。不要去听那些没有声音的窃窃私语。如果你现在感到后颈发痒——恭喜，你已经成为了它的温床。不要试图闭上眼睛。因为当你闭眼的时候，黑暗里的东西就会顺着光爬进你的脑子里。它就在这，看着你……</p>
+                    <p><span class="action">[画面突然一黑，几秒钟后重新亮起，但只显示了满屏无信号的雪花噪点。]</span></p>
+                `;
+            } 
+            else if (count === 4) {
+                title = `[ 第 4 次读取：死亡 ]`;
+                subtitle = `记录已死。你还要看多久？`;
+                html = `
+                    <p><span class="action">[画面开始：镜头没有晃动。林记者和老郑都坐在椅子上，但他们没有呼吸。这是一段死寂的录像。]</span></p>
+                    <p><span class="character">未知画外音（极度冰冷）：</span>你已经看了四遍了。你知道这是假的，但你不敢关掉，因为你怕身后真的有东西。我告诉你，不用怕了。因为这里已经没有任何活人了。</p>
+                    <p><span class="character">老郑（尸体僵硬地坐在那里，嘴巴却不可思议地张开了）：</span>你看到了吧？颜色都没了。你以为你重启了网页，其实是重启了我们的死亡过程。你看我现在像个活人吗？</p>
+                    <p><span class="character">林记者（脸埋在阴影里，声音仿佛从极远的地方传来）：</span>时间现在是 <strong style="color:#fff;">${timeStr}</strong>。你的手机还有 ${batteryLevel} 的电。你为了看这个破网页，浪费了多少时间？你想找出真相？真相就是我们早就死在那个广播站了。</p>
+                    <p><span class="character">老郑：</span>不要再找那行红字了。净化系统早就坏了。你用手电筒照亮的，是我们已经开始腐烂的皮肤。别看了。算我求你。关掉网页，去外面晒晒太阳吧。趁你还能看到颜色。</p>
+                    <p><span class="action">[画面没有扭曲。没有雪花。只有极度安静的绝望。]</span></p>
+                `;
+            } 
+            else if (count === 7) {
+                // 第7次：献祭名字专属剧情
+                title = `[ 第 7 次读取：献祭 ]`;
+                subtitle = `把你的名字交出来。`;
+                html = `
+                    <p><span class="action">[画面开始：雪花噪点极其严重，屏幕上似乎有暗红色的液体在流淌。]</span></p>
+                    <p><span class="character">老郑（声音极度扭曲）：</span>六次了。你已经在这个循环里耗费了生命。现在，净化系统需要燃料。</p>
+                    <p><span class="character">未知实体（耳语）：</span>写下你的名字。或者，写下你最在乎的人的名字。只要写下，你就能解脱。写下吧，不要犹豫。</p>
+                    <p><span class="character">林记者（惨叫着）：</span>别看那个输入框！不要写！写上去就真的回不来了！</p>
+                    <p><span class="action">[此时，页面底部的红字陷阱变成了一个输入框。]</span></p>
+                `;
+            }
+            else if (count === 13) {
+                title = `[ 第 13 次读取：深渊 ]`;
+                subtitle = `祂已降临。`;
+                html = `
+                    <p><span class="action">[画面开始：没有镜头。屏幕是一片血红。]</span></p>
+                    <p><span class="character">老郑（声音如同千万只虫子爬行，带着回音）：</span>十三个门徒。十三次轮回。你终于完成仪式了，${playerName || '屏幕前的祭品'}。</p>
+                    <p><span class="character">未知实体（从屏幕的四面八方向你低语）：</span>你点击了十三次。现在是 <strong style="color:#f00; font-size:1.5em;">${timeStr}</strong>，在这个时间，你的灵魂已经属于我了。</p>
+                    <p><span class="character">林记者（发出非人的尖叫）：</span>别看他的眼睛！他不在DV里！他就在你手机屏幕的背面！他正在顺着你的指尖往外爬！</p>
+                    <p><span class="character">老郑：</span>净化系统？哈哈哈哈哈，那个红字本来就不是用来净化的。那是为你准备的召唤阵。你用手电筒照亮它的时候，你已经把自己的现实坐标交出去了。你听，你门外是不是有脚步声？</p>
+                    <p><span class="action">[屏幕开始剧烈震动，手电筒的红光如同心脏般跳动。]</span></p>
+                `;
+            } 
+            else {
+                html = `
+                    <p><span class="action">[画面开始：镜头剧烈晃动，但这只是录像的循环。]</span></p>
+                    <p><span class="character">林记者（画外音）：</span>等等……老郑，我好像听到门外有声音。他是不是又来了？</p>
+                    <p><span class="character">老郑（死死盯着镜头，嘴角咧开）：</span>你又回来了。你点开了那个字，对吧？你以为点击那个字能重新开始？你错了。你不是在看录像，你是在照镜子。</p>
+                    <p><span class="character">林记者：</span>老郑，别说了……他的时间又在流逝了。</p>
+                    <p><span class="character">老郑（指了指屏幕上方）：</span>现在是 <strong style="color:#b02a2a;">${timeStr}</strong>。你觉得从你刚才看到那句话，到现在重新进来，过了多久？你被困在这个时间里了。屏幕前的你，你还要看多久？十遍？二十遍？直到你的手机没电吗？</p>
+                    <p><span class="character">老郑：</span>你刚才用完手电筒了？你难道没有发现吗？那不是系统的触发，那是你的手在发抖。你感到恐惧了。看看你的后颈吧。你有没有想过，你身上穿的这件衣服，和你第一次看的时候，一模一样？</p>
+                    <p><span class="character">林记者（在画外音，声音发抖）：</span>老郑你他妈别说了……停下！</p>
+                    <p><span class="character">老郑：</span>这一次，症状会加重。接下来二十四小时，你不仅会想起“七四二”，你还会想起现在的手机时间。你已经被困在这个时间节点里了。</p>
+                    <p><span class="action">[画面剧烈抖动，DV被摔在地上。]</span></p>
+                `;
+            }
+
+            return { html, title, subtitle };
+        }
+
+        // ================= 初始化与循环逻辑 =================
+        function initPage() {
+            clearAllTimers();
+            visitCount++;
+            countdownStarted = false;
+            isDeathTriggered = false;
+            playerName = ""; // 每次重置名字
+            outOfFocusCount = 0;
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('zh-CN', { hour12: false });
+            document.getElementById('meta-time').innerText = now.toLocaleDateString('zh-CN') + " " + timeStr;
+
+            const startScreen = document.getElementById('start-screen');
+            startScreen.style.display = 'flex';
+            document.getElementById('ending-message').style.opacity = '0';
+            document.getElementById('ending-message').style.pointerEvents = 'none';
+            document.getElementById('glitch-screen').style.display = 'none';
+            document.getElementById('glitch-screen').className = ''; 
+            document.getElementById('black-shield').style.display = 'none';
+            
+            document.body.classList.remove('exposed');
+            document.getElementById('crt-overlay').classList.remove('exposed');
+            document.getElementById('spotlight').style.opacity = '1';
+            document.getElementById('crt-overlay').style.display = 'block';
+            document.getElementById('focus-warning').style.display = 'none';
+            document.getElementById('escape-warning').style.display = 'none';
+            
+            document.getElementById('bottom-trap').classList.remove('trap-active');
+
+            document.body.className = '';
+            startScreen.className = '';
+
+            if (visitCount === 4) {
+                document.body.classList.add('mode-die');
+                startScreen.classList.add('mode-die');
+            } else if (visitCount === 13) {
+                document.body.classList.add('mode-satan');
+                startScreen.classList.add('mode-satan');
+            } else if (visitCount > 1) {
+                startScreen.classList.add('alt-visit');
+            }
+
+            const storyData = generateStory(visitCount, timeStr);
+            document.getElementById('story-content').innerHTML = storyData.html;
+            document.getElementById('start-title').innerText = storyData.title;
+            document.getElementById('start-subtitle').innerHTML = storyData.subtitle;
+
+            window.scrollTo(0, 0);
+
+            // 渲染底部陷阱区
+            const trapContent = document.getElementById('trap-content');
+            if (visitCount === 7) {
+                // 第7次：名字献祭
+                trapContent.innerHTML = `
+                    <p class="trap-text">输入献祭者的名字</p>
+                    <input type="text" id="sacrifice-input" placeholder="在这里写下名字" autocomplete="off">
+                    <br>
+                    <button id="sacrifice-btn" onclick="submitSacrifice()">献祭</button>
+                `;
+            } else {
+                // 普通：手电筒红字
+                trapContent.innerHTML = `
+                    <p class="trap-text">检测到重度模因污染残留。<br>请将光源照射此处，启动净化。</p>
+                `;
+                document.getElementById('bottom-trap').classList.remove('trap-active');
+            }
+
+            const paragraphs = document.querySelectorAll('#document-container p, #document-container h1');
+            originalTexts = Array.from(paragraphs).map(p => p.innerHTML);
+            
+            const corruptedData = applyTextCorruption(paragraphs);
+            midStageTexts = corruptedData.map(d => d.mid);
+            heavyStageTexts = corruptedData.map(d => d.heavy);
+        }
+
+        // 提交献祭名字
+        function submitSacrifice() {
+            const input = document.getElementById('sacrifice-input');
+            if (!input || !input.value.trim()) {
+                alert("祂在等你的名字。不要试图糊弄。");
+                return;
+            }
+            playerName = input.value.trim();
+            
+            // 把玩家的名字加入乱码字符池
+            let nameChars = playerName.split('');
+            garbageChars = garbageChars.concat(nameChars);
+            // 疯狂复制名字
+            for(let i=0; i<10; i++) { garbageChars = garbageChars.concat(nameChars); }
+
+            // 触发爆炸流程
+            startCountdown();
+        }
+
+        function startExperience() {
+            document.getElementById('start-screen').style.display = 'none';
+            
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+                let bufferSize = audioCtx.sampleRate * 2;
+                let buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                let data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+                noiseNode = audioCtx.createBufferSource();
+                noiseNode.buffer = buffer;
+                noiseNode.loop = true;
+                let noiseGain = audioCtx.createGain();
+                noiseGain.gain.value = 0.03; 
+                noiseNode.connect(noiseGain).connect(audioCtx.destination);
+                noiseNode.start();
+            } else {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            document.documentElement.style.setProperty('--x', '50vw');
+            document.documentElement.style.setProperty('--y', '50vh');
+        }
+
+        function triggerTimeLoop() {
+            document.getElementById('ending-message').style.opacity = '0';
+            addTimer(() => {
+                initPage();
+            }, 1000);
+        }
+
+        window.onload = initPage;
+
+        // ================= 手电筒跟随与光照检测 =================
+        const bottomTrap = document.getElementById('bottom-trap');
+        
+        function updateSpotlight(e) {
+            if (isDeathTriggered) return;
+            
+            let x, y;
+            if (e.touches && e.touches.length > 0) {
+                x = e.touches[0].clientX;
+                y = e.touches[0].clientY;
+            } else {
+                x = e.clientX;
+                y = e.clientY;
+            }
+            
+            document.documentElement.style.setProperty('--x', x + 'px');
+            document.documentElement.style.setProperty('--y', y + 'px');
+
+            if (visitCount !== 7) {
+                checkLightCollision(x, y);
+            }
+        }
+
+        window.addEventListener('mousemove', updateSpotlight);
+        window.addEventListener('touchmove', updateSpotlight, { passive: true });
+
+        function checkLightCollision(lightX, lightY) {
+            if (countdownStarted || isDeathTriggered) return;
+
+            const textElement = bottomTrap.querySelector('.trap-text');
+            if (!textElement) return;
+            
+            const rect = textElement.getBoundingClientRect();
+            
+            if (rect.top > window.innerHeight || rect.bottom < 0) return;
+
+            let closestX = Math.max(rect.left, Math.min(lightX, rect.right));
+            let closestY = Math.max(rect.top, Math.min(lightY, rect.bottom));
+            
+            let dist = Math.sqrt(Math.pow(lightX - closestX, 2) + Math.pow(lightY - closestY, 2));
+            
+            if (dist < 150) { 
+                countdownStarted = true;
+                startCountdown();
+            }
+        }
+
+        // 滚动时渐进式污染
+        window.addEventListener('scroll', () => {
+            if (isDeathTriggered) return;
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            let scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            let progress = scrollTop / scrollHeight;
+
+            const paragraphs = document.querySelectorAll('#document-container p, #document-container h1');
+
+            if (progress > 0.7 && currentStage < 2) {
+                currentStage = 2;
+                paragraphs.forEach((p, index) => { p.innerHTML = heavyStageTexts[index]; });
+            } else if (progress > 0.3 && currentStage < 1) {
+                currentStage = 1;
+                paragraphs.forEach((p, index) => { p.innerHTML = midStageTexts[index]; });
+            }
+        });
+
+        // ================= Web Audio 音效合成 =================
+        function playHeartbeat() {
+            if (!audioCtx || !countdownStarted || isDeathTriggered) return;
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(60, audioCtx.currentTime); 
+            gain.gain.setValueAtTime(1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+        }
+
+        function playScreamNoise() {
+            if (!audioCtx) return;
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(2000, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.5);
+            gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.8);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.8);
+        }
+
+        // ================= 倒计时与终局触发 =================
+        const glitchScreen = document.getElementById('glitch-screen');
+        const endingMessage = document.getElementById('ending-message');
+        const blackShield = document.getElementById('black-shield');
+        
+        function startCountdown() {
+            if (isDeathTriggered) return;
+            isDeathTriggered = true; 
+            
+            document.getElementById('spotlight').style.opacity = '0';
+            document.getElementById('crt-overlay').classList.add('exposed');
+            document.body.classList.add('exposed');
+            
+            bottomTrap.classList.add('trap-active');
+
+            let heartbeatSpeed = 1000; 
+            function loopHeartbeat() {
+                if (!isDeathTriggered) return;
+                playHeartbeat();
+                heartbeatSpeed = Math.max(300, heartbeatSpeed - 80); 
+                addTimer(loopHeartbeat, heartbeatSpeed);
+            }
+            loopHeartbeat();
+
+            addTimer(() => {
+                if (isDeathTriggered) {
+                    const paragraphs = document.querySelectorAll('#document-container p, #document-container h1');
+                    paragraphs.forEach(p => {
+                        let text = p.textContent;
+                        let arr = text.split('');
+                        arr.sort(() => Math.random() - 0.5);
+                        p.textContent = arr.join('');
+                    });
+                }
+            }, 5000);
+
+            addTimer(() => {
+                document.body.style.animation = 'glitch-shake 0.1s infinite';
+            }, 8000);
+
+            // 【倒计时 10 秒结束，跳杀开始】
+            addTimer(() => {
+                document.getElementById('crt-overlay').style.display = 'none';
+                document.body.style.animation = 'none';
+                document.body.style.backgroundColor = '#000';
+                document.body.classList.remove('exposed');
+
+                playScreamNoise();
+                if (navigator.vibrate) navigator.vibrate([200, 100, 500]);
+
+                blackShield.style.display = 'block';
+                
+                let massiveGarbage = "";
+                for (let i = 0; i < 200; i++) {
+                    let line = "";
+                    for (let j = 0; j < 50; j++) {
+                        line += garbageChars[Math.floor(Math.random() * garbageChars.length)];
+                    }
+                    massiveGarbage += `<p>${line}</p>`;
+                }
+                
+                glitchScreen.innerHTML = massiveGarbage; 
+                glitchScreen.style.display = 'block';
+                glitchScreen.offsetHeight; 
+
+                addTimer(() => {
+                    glitchScreen.classList.add('explode');
+                    
+                    addTimer(() => {
+                        glitchScreen.classList.add('blackout');
+                        
+                        addTimer(() => {
+                            endingMessage.style.opacity = '1';
+                            endingMessage.style.pointerEvents = 'auto'; 
+                        }, 500); 
+
+                    }, 1200); 
+                    
+                }, 1000); 
+                
+            }, 10000); 
+        }
+
+        // ================= 预生成污染文本工具 =================
+        let originalTexts = [];
+        let midStageTexts = [];
+        let heavyStageTexts = [];
+        let currentStage = 0;
+
+        function applyTextCorruption(paragraphs) {
+            function createCorruptedHTML(html, ratio, includeGarbage = false) {
+                let temp = document.createElement('div');
+                temp.innerHTML = html;
+                function traverse(node) {
+                    if (node.nodeType === 3) {
+                        let text = node.nodeValue;
+                        let newText = "";
+                        for (let i = 0; i < text.length; i++) {
+                            let char = text[i];
+                            if (char.trim() === "") { newText += char; continue; }
+                            
+                            let rand = Math.random();
+                            if (rand < ratio) {
+                                if (alienChars[char]) {
+                                    newText += alienChars[char];
+                                } else if (includeGarbage && Math.random() < 0.1) {
+                                    newText += garbageChars[Math.floor(Math.random() * garbageChars.length)];
+                                } else {
+                                    newText += char;
+                                }
+                            } else {
+                                newText += char;
+                            }
+                        }
+                        node.nodeValue = newText;
+                    } else if (node.nodeType === 1) {
+                        node.childNodes.forEach(traverse);
+                    }
+                }
+                traverse(temp);
+                return temp.innerHTML;
+            }
+
+            return Array.from(paragraphs).map(p => ({
+                mid: createCorruptedHTML(p.innerHTML, 0.15),
+                heavy: createCorruptedHTML(p.innerHTML, 0.35, true)
+            }));
+        }
+    </script>
+</body>
+</html>
